@@ -1,0 +1,30 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - or:
+        - 'up == null'
+        - 'up.isEmpty()'
+    - not:
+        - 'file.path == "MOCs/Master-MOC.md"'
+        - 'file.path == "meta/log.md"'
+        - 'file.inFolder("archive")'
+        - 'file.inFolder("_instructions/templates")'
+        - 'file.inFolder(".obsidian")'
+properties:
+  file.path:
+    displayName: Path
+  type:
+    displayName: Type
+  status:
+    displayName: Status
+  up:
+    displayName: Up
+views:
+  - type: table
+    name: Missing up
+    limit: 200
+    order:
+      - file.path
+      - type
+      - status
+      - up

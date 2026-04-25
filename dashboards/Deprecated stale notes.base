@@ -1,0 +1,32 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - or:
+        - 'status == "deprecated"'
+        - 'reviewed == null'
+        - 'reviewed < today() - "90d"'
+    - not:
+        - 'file.path == "meta/log.md"'
+        - 'file.inFolder("archive")'
+        - 'file.inFolder("_instructions/templates")'
+properties:
+  file.path:
+    displayName: Path
+  type:
+    displayName: Type
+  status:
+    displayName: Status
+  reviewed:
+    displayName: Reviewed
+  up:
+    displayName: Up
+views:
+  - type: table
+    name: Deprecated or stale
+    limit: 200
+    order:
+      - file.path
+      - type
+      - status
+      - reviewed
+      - up

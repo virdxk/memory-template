@@ -1,0 +1,28 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.backlinks.isEmpty()'
+    - not:
+        - 'file.inFolder("meta")'
+        - 'file.inFolder("archive")'
+        - 'file.inFolder("_instructions/templates")'
+        - 'file.inFolder(".obsidian")'
+        - 'file.inFolder(".git")'
+properties:
+  file.path:
+    displayName: Path
+  type:
+    displayName: Type
+  status:
+    displayName: Status
+  up:
+    displayName: Up
+views:
+  - type: table
+    name: Orphans
+    limit: 100
+    order:
+      - file.path
+      - type
+      - status
+      - up

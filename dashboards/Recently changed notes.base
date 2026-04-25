@@ -1,0 +1,25 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.mtime > today() - "30d"'
+    - not:
+        - 'file.path == "meta/log.md"'
+        - 'file.inFolder("archive")'
+properties:
+  file.path:
+    displayName: Path
+  file.mtime:
+    displayName: Modified
+  type:
+    displayName: Type
+  status:
+    displayName: Status
+views:
+  - type: table
+    name: Last 30 days
+    limit: 100
+    order:
+      - file.path
+      - file.mtime
+      - type
+      - status

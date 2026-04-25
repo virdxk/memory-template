@@ -1,0 +1,28 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - or:
+        - 'type == "incident"'
+        - 'tags.contains("support")'
+        - 'tags.contains("incident")'
+properties:
+  file.path:
+    displayName: Path
+  ticket:
+    displayName: Ticket
+  project:
+    displayName: Project
+  status:
+    displayName: Status
+  up:
+    displayName: Up
+views:
+  - type: table
+    name: Incidents
+    limit: 100
+    order:
+      - file.path
+      - ticket
+      - project
+      - status
+      - up

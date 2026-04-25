@@ -1,0 +1,29 @@
+# Local OS and editor state
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Obsidian local state and downloaded plugins
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+.obsidian/plugins/
+.obsidian/cache/
+
+# Agent/runtime local state
+.claude/
+.claudian/
+.codex/
+
+# Private denylist used for local pre-publish checks
+.public-safety-denylist
+
+# Build and cache output
+node_modules/
+.cache/
+dist/
+build/
+coverage/
+tmp/
+temp/
